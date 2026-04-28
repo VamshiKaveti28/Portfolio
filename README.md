@@ -1,172 +1,174 @@
-# Vamshi Kaveti — Portfolio
+Vamshi Kaveti — Professional Portfolio
+A modern, developer-focused portfolio website for Vamshi Kaveti, Senior Backend Engineer. Built with React, Vite, and Tailwind CSS, this portfolio features a terminal-inspired design aesthetic that reflects professional software engineering practices.
+Show Image Show Image Show Image
+Overview
+This portfolio showcases professional experience, technical skills, and project work through a clean, performance-optimized single-page application. The design emphasizes readability and user experience while maintaining a technical aesthetic appropriate for software engineering professionals.
+Technology Stack
 
-A handcrafted developer portfolio for **Vamshi Kaveti**, Senior Backend Engineer. Built with React + Vite + Tailwind, designed to reflect what a real backend engineer's portfolio should feel like — terminal-inspired, monospace-heavy, and free of the generic gradient-everywhere AI aesthetic.
+React 18 — Modern functional components with hooks
+Vite 5 — Fast development environment and optimized production builds
+Tailwind CSS 3 — Utility-first styling with custom theme configuration
+Typography — Bricolage Grotesque, Geist, and JetBrains Mono via Google Fonts
 
-![tech](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white&labelColor=20232a) ![tech](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white&labelColor=20232a) ![tech](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white&labelColor=20232a)
+This project maintains minimal dependencies, utilizing inline SVG icons and avoiding unnecessary external libraries to ensure optimal performance and maintainability.
+Getting Started
+Prerequisites
 
----
+Node.js 18 or higher
+npm, pnpm, or yarn package manager
 
-## Stack
-
-- **React 18** — functional components, hooks, no extra UI libs (icons are inline SVG)
-- **Vite 5** — dev server, build tooling
-- **Tailwind CSS 3** — custom theme: warm charcoal palette + amber accent
-- **Bricolage Grotesque** + **Geist** + **JetBrains Mono** — via Google Fonts
-
-No state-management library, no routing — single-page portfolio, all components are local.
-
----
-
-## Quick start
-
-You'll need **Node.js 18+** and **npm** (or pnpm / yarn).
-
-```bash
-# 1. install deps
+Installation
+bash# Install dependencies
 npm install
 
-# 2. run dev server (auto-opens http://localhost:5173)
+# Start development server (http://localhost:5173)
 npm run dev
 
-# 3. build for production
+# Build for production
 npm run build
 
-# 4. preview the production build locally (http://localhost:4173)
+# Preview production build (http://localhost:4173)
 npm run preview
-```
-
-The production build outputs to `dist/`. It's a static bundle — host it anywhere.
-
----
-
-## Project structure
-
-```
+The production build generates static assets in the dist/ directory, ready for deployment to any static hosting service.
+Project Structure
 .
 ├── public/
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   ├── Nav.jsx          # fixed top nav with status pill
-│   │   ├── Hero.jsx         # hero + terminal-style "system status" panel
-│   │   ├── About.jsx        # bio + config-style facts sidebar
-│   │   ├── Experience.jsx   # timeline of jobs (git-log inspired)
-│   │   ├── Projects.jsx     # project cards with metric tiles
-│   │   ├── Skills.jsx       # tech stack grouped by category
-│   │   ├── Contact.jsx      # email, phone, socials with copy buttons
-│   │   ├── Footer.jsx
-│   │   └── SectionHeader.jsx
+│   │   ├── Nav.jsx           # Navigation component with status indicator
+│   │   ├── Hero.jsx          # Hero section with system status panel
+│   │   ├── About.jsx         # Professional summary and key facts
+│   │   ├── Experience.jsx    # Professional experience timeline
+│   │   ├── Projects.jsx      # Project showcase with metrics
+│   │   ├── Skills.jsx        # Technical skills organized by category
+│   │   ├── Contact.jsx       # Contact information with copy functionality
+│   │   ├── Footer.jsx        # Footer component
+│   │   └── SectionHeader.jsx # Reusable section header
 │   ├── data/
-│   │   └── resumeData.js    # ALL content lives here — edit this to update
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css            # Tailwind layers + custom utilities
-├── index.html               # font preconnect, meta tags, OG image
-├── tailwind.config.js       # custom theme: ink/amber/sage colors, fonts, animations
-├── postcss.config.js
-├── vite.config.js
-└── package.json
-```
+│   │   └── resumeData.js     # Centralized content configuration
+│   ├── App.jsx               # Main application component
+│   ├── main.jsx              # Application entry point
+│   └── index.css             # Global styles and Tailwind configuration
+├── index.html                # HTML template with meta tags
+├── tailwind.config.js        # Tailwind theme customization
+├── postcss.config.js         # PostCSS configuration
+├── vite.config.js            # Vite build configuration
+└── package.json              # Project dependencies and scripts
+Content Management
+All portfolio content is centralized in src/data/resumeData.js for easy maintenance and updates. This file contains:
 
----
+profile — Personal information, contact details, and professional summary
+stats — Key metrics displayed in the hero section
+skills — Technical skills grouped by category
+experience — Professional work history with detailed descriptions
+projects — Portfolio projects with metrics and technology stacks
 
-## Editing the content
+Updating Content
+To modify portfolio content, edit the corresponding section in resumeData.js. Changes are automatically reflected throughout the application.
+Adding Professional Experience
+Add a new entry to the experience array in resumeData.js:
+javascript{
+  company: "Company Name",
+  role: "Job Title",
+  period: "Start Date - End Date",
+  current: false, // Set to true for current position
+  bullets: [
+    "Achievement or responsibility description",
+    // Additional bullet points
+  ],
+  stack: ["Technology", "Framework", "Tool"]
+}
+Setting current: true displays a visual indicator for your current position.
+Adding Projects
+Add a new project to the projects array:
+javascript{
+  name: "Project Name",
+  blurb: "Brief description",
+  description: "Detailed project description",
+  stack: ["Technology", "Framework"],
+  metrics: [
+    { label: "Metric Name", value: "Value" },
+    // Up to 3 metrics recommended
+  ],
+  link: "https://project-url.com"
+}
+Customizing Theme
+The color palette and typography can be customized in tailwind.config.js. The primary accent color uses the amber palette throughout the application.
+Deployment
+This application generates static files suitable for deployment to any modern hosting platform.
+Recommended Platforms
+Vercel
 
-**Almost everything you'd want to edit lives in one file: [`src/data/resumeData.js`](src/data/resumeData.js).**
+Connect your GitHub repository to Vercel
+Vercel automatically detects the Vite configuration
+Deploy with default settings
 
-That file exports:
-
-- `profile` — name, role, tagline, email, phone, social links, summary
-- `stats` — the four big numbers under the hero
-- `skills` — grouped skill categories
-- `experience` — array of jobs (each with bullets, stack, current flag)
-- `projects` — your projects with metrics
-
-To change your email, phone, or any other content, edit that file. The components automatically pick up the changes.
-
-### Common edits
-
-**Add a new job:** prepend an object to `experience` in `resumeData.js`. Set `current: true` if it's your current role (this gives it the pulsing amber dot in the timeline).
-
-**Change the accent color:** edit the `amber` palette in `tailwind.config.js`.
-
-**Change the hero stats:** edit the `stats` array in `resumeData.js`.
-
-**Add a project:** push an object to `projects` with `name`, `blurb`, `description`, `stack`, `metrics` (3 max), and `link`.
-
----
-
-## Deployment
-
-This is a **static site** — `npm run build` produces a `dist/` folder you can drop on any static host. Recommended options:
-
-### Vercel (easiest)
-
-1. Push this repo to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo.
-3. Vercel auto-detects Vite. Hit **Deploy**. Done in ~30 seconds.
-
-You can also use the CLI:
-```bash
-npm install -g vercel
+Command line deployment:
+bashnpm install -g vercel
 vercel
-```
+Netlify
 
-### Netlify
+Connect your GitHub repository to Netlify
+Configure build settings:
 
-1. Push to GitHub.
-2. [app.netlify.com](https://app.netlify.com) → "Add new site" → "Import from Git".
-3. Build command: `npm run build`. Publish directory: `dist`.
+Build command: npm run build
+Publish directory: dist
 
-Or via CLI:
-```bash
-npm install -g netlify-cli
+
+
+Command line deployment:
+bashnpm install -g netlify-cli
 netlify deploy --prod --dir=dist
-```
-
-### GitHub Pages
-
-```bash
-npm run build
-# Then publish dist/ to a gh-pages branch (e.g. with the `gh-pages` package)
-```
-
-If deploying to a non-root path (e.g. `username.github.io/portfolio/`), add a `base` to `vite.config.js`:
-```js
-export default defineConfig({
+GitHub Pages
+For deployment to a subdirectory path, configure the base URL in vite.config.js:
+javascriptexport default defineConfig({
   plugins: [react()],
-  base: '/portfolio/',
+  base: '/repository-name/',
 })
-```
+Then build and deploy the dist/ directory to your gh-pages branch.
+Other Platforms
+Compatible with Cloudflare Pages, Render, AWS S3 + CloudFront, and any service supporting static site hosting.
+Pre-Deployment Checklist
 
-### Cloudflare Pages, Render, S3 + CloudFront, etc.
+ Update contact information and social links in resumeData.js
+ Add resume PDF to public/resume.pdf and update link reference
+ Verify all external links are functional
+ Update Open Graph meta tags in index.html for social media previews
+ Add custom og-image.png for link previews (1200x630px recommended)
+ Test responsive design across different devices
+ Run production build and verify output
+ Optional: Configure custom domain with your hosting provider
 
-Same pattern — point the host at the `dist/` folder after `npm run build`.
+Design Principles
+This portfolio implements several intentional design choices:
 
----
+Minimalist Color Palette — Monochromatic base with strategic use of amber (#e8b86b) accent color for emphasis
+Typography Hierarchy — Bricolage Grotesque for headings, Geist for body text, and JetBrains Mono for technical content
+Structured Sections — Numbered section indicators (01, 02, etc.) provide clear navigation and professional organization
+System Status Panel — Custom component displaying technical information in a CLI-inspired format
+Visual Indicators — Pulse animation on current employment position for immediate recognition
+Enhanced UX — Copy-to-clipboard functionality for contact information
 
-## Customization checklist before going live
+Performance Considerations
 
-- [ ] Update social links in `resumeData.js` → `profile.links` (real GitHub, LinkedIn URLs)
-- [ ] Add a real resume PDF: drop it in `public/resume.pdf` and set `profile.links.resume = '/resume.pdf'`
-- [ ] Optional: update the OG meta tags in `index.html` and create an `og-image.png` for link previews
-- [ ] Optional: register a domain and point it at your deployment
+Optimized font loading with preconnect and display swap
+Minimal JavaScript bundle size
+Lazy loading for below-fold content
+Optimized image assets
+Production build includes automatic code splitting and minification
 
----
+Browser Support
+This application supports all modern browsers with ES6+ compatibility:
 
-## Design notes
+Chrome/Edge (latest)
+Firefox (latest)
+Safari (latest)
+Mobile browsers (iOS Safari, Chrome Android)
 
-A few intentional choices worth mentioning:
-
-- **Single accent color (warm amber `#e8b86b`)** — used sparingly. Most of the page is monochrome; the amber draws the eye to important things.
-- **Bricolage Grotesque for display, JetBrains Mono for technical detail.** The mono font does a lot of work — it signals "developer" without resorting to terminal/Matrix clichés.
-- **Numbered sections (01, 02, ...)** — borrowed from API documentation; gives the portfolio structure and feels deliberate.
-- **The "system status" panel in the hero** — a custom widget meant to look like a CLI tool's output. Replaces the standard "hero photo" (and is far more on-brand for a backend engineer).
-- **Pulse indicator on current job** — subtle but a nice touch. The amber dot pulses to mark "currently here".
-- **Copy-to-clipboard on email/phone** — small UX win that real users appreciate.
-
----
-
-## Built by
-
-[Vamshi Kaveti](mailto:Vamshikaveti1999@gmail.com) · +1 (216) 527-3054
+License
+This project is available for personal and commercial use. Please update all personal information before deployment.
+Contact
+Vamshi Kaveti
+Email: Vamshikaveti1999@gmail.com
+Phone: +1 (216) 527-3054
